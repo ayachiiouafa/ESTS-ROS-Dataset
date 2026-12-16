@@ -1,95 +1,44 @@
 # ESTS-ROS-Dataset
 
+## A ROS 2-Based Indoor Mapping Dataset Acquired in an Academic Building Using TurtleBot4
 
-## Overview
+## 1. Introduction
 
-The ESTS-ROS Dataset is a multi-sensor indoor robotics dataset acquired using a TurtleBot4 mobile robot running ROS 2 Humble within the buildings of the Higher School of Technology of Sale (ESTS), Mohammed V University in Rabat, Morocco.
+This repository presents a multi-sensor indoor dataset collected using a TurtleBot 4 mobile robot at the Higher School of Technology of Salé (ESTS), Mohammed V University in Rabat, Morocco.
 
-The dataset was collected to support research in:
+The dataset was designed to support research and experimental evaluation in indoor mobile robotics, particularly in the fields of Simultaneous Localization and Mapping (SLAM), robot localization, mapping, and autonomous navigation.
 
-* Simultaneous Localization and Mapping (SLAM)
-* Robot Localization
-* Autonomous Navigation
-* Mobile Robotics
-* ROS 2-based robotic systems
+Data acquisition was carried out in real academic indoor environments across multiple buildings and floors. These environments include corridors, classrooms, laboratories, rooms, and large open halls, providing different indoor layouts and geometric configurations.
 
-Data were recorded in realistic academic environments, including corridors, classrooms, laboratories, administrative spaces, and large open halls distributed across multiple buildings and floors.
+The dataset was collected using a TurtleBot 4 Standard platform running ROS 2 Humble. It contains multiple sensor streams, including:
 
----
+- 2D LiDAR scans.
+- Wheel-encoder odometry.
+- Inertial Measurement Unit (IMU) data.
+- RGB camera streams.
+- TF transformations.
+- Occupancy-grid maps generated using SLAMToolbox.
 
-## Platform
+The recorded sensor data are provided in ROS 2 bag format, accompanied by CSV exports, map files, and video recordings of the acquisition sessions.
 
-Data acquisition was performed using a TurtleBot4 Standard configuration equipped with:
+## 2. Dataset Overview
 
-* RPLIDAR A1M8 2D LiDAR
-* Luxonis OAK-D-Pro RGB-D Camera
-* Wheel Encoder Odometry
-* IMU Sensor
-* ROS 2 Humble
+The dataset consists of six acquisition sequences recorded across three buildings of the Higher School of Technology of Salé:
 
-SLAM maps were generated using SLAMToolbox, while navigation experiments were performed using the Nav2 framework.
+- Administration building.
+- Bloc Pédagogique 1.
+- Département building.
 
----
+Each building was explored floor by floor, with one acquisition session conducted on each floor.
 
-## Dataset Contents
+The six sequences cover different indoor configurations, including interconnected corridors, enclosed rooms, central halls, open spaces, and architectural structures with more complex geometries.
 
-Each acquisition sequence contains:
+For each acquisition session, the robot recorded its sensor data while being manually driven through the environment. The resulting LiDAR measurements and wheel odometry were used with SLAMToolbox to generate two-dimensional occupancy-grid maps.
 
-### Maps
+The dataset provides the original ROS 2 recordings, exported sensor measurements in CSV format, generated maps, and videos showing the robot's traversal of each environment.
 
-* Occupancy grid maps (.pgm)
-* Map configuration files (.yaml)
-* Map visualizations (.png)
+The six acquisition sequences are summarized below:
 
-### ROS 2 Recordings
-
-* ROS 2 bag files (.db3)
-* Metadata files
-
-### Sensor Data Exports
-
-CSV exports of:
-
-* LiDAR measurements
-* Wheel odometry
-* Camera data
-
-### Video Recordings
-
-A video recording is provided for each acquisition session to visually correlate robot motion and sensor data with the real environment.
-
----
-
-## Dataset Structure
-
-```text
-SLAM_ESTS/
-│
-├── ADMINISTRATION/
-│   ├── RDC/
-│   └── ETAGE1/
-│
-├── BLOC_1/
-│   ├── RDC/
-│   └── ETAGE1/
-│
-└── DEPARTEMENT/
-    ├── RDC/
-    └── ETAGE1/
-```
-
-Each floor directory contains:
-
-* Generated maps
-* ROS 2 bag recordings
-* Video recordings
-* CSV sensor exports
-
----
-
-## Acquisition Sequences
-
-The dataset contains six acquisition sequences collected across three different buildings and multiple floors:
 
 | Sequence | Building           | Floor        |
 | -------- | ------------------ | ------------ |
@@ -100,45 +49,19 @@ The dataset contains six acquisition sequences collected across three different 
 | S5       | Département        | Ground Floor |
 | S6       | Département        | First Floor  |
 
-The environments include:
 
-* Long corridors
-* Open halls
-* Door passages
-* Connected rooms
-* Furniture and obstacles
-* Complex architectural structures
+## 3. Experimental Platform and Sensor Configuration
 
----
+### 3.1 TurtleBot 4 Hardware
 
-## Download
+Data acquisition was performed using a TurtleBot 4 Standard mobile robot, built on the iRobot Create 3 differential-drive base.
 
-Dataset download:
+The platform is equipped with a Raspberry Pi 4B onboard computer with 4 GB of RAM, running Ubuntu 22.04 and ROS 2 Humble.
 
-https://drive.google.com/drive/folders/1_xHNI5xTl6IZZVRlqvXLXV2Zeh8tiRES
+The TurtleBot 4 Standard configuration incorporates a sensor tower composed of an RPLIDAR A1M8 360° planar LiDAR and a Luxonis OAK-D-Pro RGB-D camera. The platform is also equipped with Create 3 wheel-encoder odometry and an Inertial Measurement Unit (IMU).
 
----
+This hardware configuration provides the sensing and motion information used for indoor mapping, localization, and autonomous navigation experiments.
 
-## Citation
+### 3.2 Sensors and ROS 2 Interfaces
 
-If you use this dataset in your research, please cite:
-
-Ouafa Ayachi and Mohamed Abouzahir,
-
-"A ROS 2-Based Indoor Mapping Dataset Acquired in an Academic Building Using TurtleBot4",
-
-World Conference on Complex Systems (WCCS 2026).
-
----
-
-## Authors
-
-Ouafa Ayachi
-LASTIMI Laboratory
-Higher School of Technology of Sale (ESTS)
-Mohammed V University in Rabat, Morocco
-
-Mohamed Abouzahir
-LASTIMI Laboratory
-Higher School of Technology of Sale (ESTS)
-Mohammed V University in Rabat, Morocco
+The main hardware components and their corresponding
