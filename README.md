@@ -100,3 +100,70 @@ The following frameworks and tools were used:
 - **RViz2:** Used to visualize sensor data and real-time mapping results during the experiments.
 
 The generated occupancy-grid maps were exported in `.pgm` and `.yaml` formats and stored in the dataset folder structure for subsequent localization and navigation experiments.
+## 4. Data Acquisition Methodology
+
+### 4.1 Acquisition Procedure
+
+Data acquisition was performed by manually driving the TurtleBot 4 through different buildings and floors of the Higher School of Technology of Salé (ESTS).
+
+Before each recording session, the integrity of the sensors and navigation feedback were verified using RViz2. Recording started only after checking that the sensor streams and TF transformations were correctly aligned.
+
+Once the system was validated, the robot was driven at a controlled speed through the selected floor until the environment had been fully explored.
+
+Each floor was explored during a continuous acquisition session. The duration of each session depended on the size and geometric complexity of the environment.
+
+### 4.2 Recording and Data Storage
+
+During each traversal, the active ROS 2 topics were recorded, including:
+
+- 2D LiDAR scans.
+- Wheel-encoder odometry.
+- TF transformations.
+- RGB camera frames.
+- Other active sensor streams available during acquisition.
+
+The recordings were stored in `.db3` format using the standard ROS 2 bag storage convention.
+
+Each ROS 2 bag preserves the original timestamps and message formats, allowing the recorded sensor streams to be replayed offline.
+
+In addition to the original ROS 2 bag files, the dataset provides:
+
+- CSV exports containing timestamped sensor measurements.
+- Occupancy-grid maps generated using SLAMToolbox.
+- Video recordings showing the robot traversing the environment.
+- Metadata describing the recorded ROS 2 bags.
+
+### 4.3 Acquisition Sequences
+
+The dataset contains six acquisition sequences collected across three buildings and their respective floors.
+
+The following table summarizes the recording sessions and the number of sensor messages collected during each traversal.
+
+| Sequence | Building | Floor | Duration (min) | LiDAR Scans | Odometry Messages | RGB Images |
+|---|---|---|---:|---:|---:|---:|
+| S1 | Administration | RDC | 6.5 | 807 | 7,720 | 1,416 |
+| S2 | Administration | Etage 1 | 4.0 | 1,539 | 4,647 | 4,740 |
+| S3 | Bloc Pédagogique 1 | RDC | 7.5 | 3,539 | 8,973 | 13,471 |
+| S4 | Bloc Pédagogique 1 | Etage 1 | 15.7 | 6,573 | 16,571 | 24,728 |
+| S5 | Département | RDC | 9.0 | 3,889 | 10,713 | 14,390 |
+| S6 | Département | Etage 1 | 5.3 | 2,472 | 6,350 | 9,141 |
+
+Each sequence is accompanied by a video recording that provides a visual reference of the environment and the robot's trajectory during data acquisition.
+
+Representative screenshots from the six recording sessions are presented below.
+
+![Representative screenshots from acquisition sequences S1 to S6](images/img1.png)
+
+### 4.4 Data Synchronization and Replay
+
+The ROS 2 bag recordings preserve the original timestamps of the recorded sensor streams. This enables offline replay of the experiments while maintaining the temporal information required to analyze the relationship between LiDAR measurements, wheel odometry, and camera data.
+
+The original bag files can be used for:
+
+- Replaying the recorded experiments in ROS 2.
+- Evaluating SLAM and localization algorithms.
+- Testing mapping approaches using recorded sensor measurements.
+- Developing and benchmarking multi-sensor fusion methods.
+- Analyzing robot motion and sensor measurements over time.
+
+The accompanying CSV exports provide an alternative way to access timestamped sensor measurements outside the ROS 2 ecosystem.
