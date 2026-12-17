@@ -120,17 +120,16 @@ During each traversal, the active ROS 2 topics were recorded, including:
 - Wheel-encoder odometry.
 - TF transformations.
 - RGB camera frames.
-- Other active sensor streams available during acquisition.
 
-The recordings were stored in `.db3` format using the standard ROS 2 bag storage convention.
+All recorded data were stored in `.db3` format using the standard ROS 2 bag storage convention.
 
-Each ROS 2 bag preserves the original timestamps and message formats, allowing the recorded sensor streams to be replayed offline.
+Each ROS 2 bag preserves the original timestamps, message formats, and temporal information of the recorded sensor streams, allowing the data to be replayed offline.
 
 In addition to the original ROS 2 bag files, the dataset provides:
 
 - CSV exports containing timestamped sensor measurements.
 - Occupancy-grid maps generated using SLAMToolbox.
-- Video recordings showing the robot traversing the environment.
+- Video recordings showing the robot traversing each environment.
 - Metadata describing the recorded ROS 2 bags.
 
 ### 4.3 Acquisition Sequences
@@ -140,7 +139,7 @@ The dataset contains six acquisition sequences collected across three buildings 
 The following table summarizes the recording sessions and the number of sensor messages collected during each traversal.
 
 | Sequence | Building | Floor | Duration (min) | LiDAR Scans | Odometry Messages | RGB Images |
-|---|---|---|---:|---:|---:|---:|
+| -------- | -------- | ----- | -------------- | ----------- | ----------------- | ---------- |
 | S1 | Administration | RDC | 6.5 | 807 | 7,720 | 1,416 |
 | S2 | Administration | Etage 1 | 4.0 | 1,539 | 4,647 | 4,740 |
 | S3 | Bloc Pédagogique 1 | RDC | 7.5 | 3,539 | 8,973 | 13,471 |
@@ -148,15 +147,11 @@ The following table summarizes the recording sessions and the number of sensor m
 | S5 | Département | RDC | 9.0 | 3,889 | 10,713 | 14,390 |
 | S6 | Département | Etage 1 | 5.3 | 2,472 | 6,350 | 9,141 |
 
-Each sequence is accompanied by a video recording that provides a visual reference of the environment and the robot's trajectory during data acquisition.
-
-Representative screenshots from the six recording sessions are presented below.
-
-![Representative screenshots from acquisition sequences S1 to S6](images/img1.png)
+Each acquisition sequence is accompanied by a video recording providing a visual reference of the environment and the robot's motion during data collection.
 
 ### 4.4 Data Synchronization and Replay
 
-The ROS 2 bag recordings preserve the original timestamps of the recorded sensor streams. This enables offline replay of the experiments while maintaining the temporal information required to analyze the relationship between LiDAR measurements, wheel odometry, and camera data.
+The ROS 2 bag recordings preserve the original timestamps of the recorded sensor streams. This enables offline replay of the acquisition sessions while retaining the temporal information required to analyze the relationship between LiDAR measurements, wheel odometry, and camera data.
 
 The original bag files can be used for:
 
