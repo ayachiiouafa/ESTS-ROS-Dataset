@@ -54,6 +54,7 @@ The six acquisition sequences are summarized below:
 
 ### 3.1 TurtleBot 4 Hardware
 
+![TurtleBot4 mobile robot used for dataset acquisition](images/turtlebot4.png)
 Data acquisition was performed using a TurtleBot 4 Standard mobile robot, built on the iRobot Create 3 differential-drive base.
 
 The platform is equipped with a Raspberry Pi 4B onboard computer with 4 GB of RAM, running Ubuntu 22.04 and ROS 2 Humble.
