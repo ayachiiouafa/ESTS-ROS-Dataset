@@ -165,9 +165,9 @@ The accompanying CSV exports provide an alternative way to access timestamped se
 
 ## 5. Dataset Organization and File Description
 
-The dataset is organized according to the three buildings and their corresponding floors at the Higher School of Technology of Salé (ESTS). It contains six complete acquisition sequences (S1–S6), covering the ground and first floors of the Administration building, Block 1, and the Department building.
+The dataset is organized according to three buildings and their corresponding floors at the Higher School of Technology of Salé (ESTS). It contains six complete acquisition sequences (S1–S6), covering the ground and first floors of the Administration building, Block 1, and the Department building.
 
-Each acquisition sequence provides the recorded sensor data and its associated outputs, including ROS 2 bag files, CSV exports, occupancy maps, metadata, and video recordings.
+Each acquisition sequence provides recorded sensor data and associated outputs, including ROS 2 bag files, CSV exports, occupancy maps, metadata, and video recordings.
 
 ### 5.1 Directory Structure
 
@@ -257,27 +257,27 @@ SLAM_ESTS/
                 └── _tb2_oakd_rgb_preview_image_raw.csv
 ```
 
-*Note: The directory tree illustrates the six main acquisition sequences. The original directory and file names are retained.*
+*Note: The directory tree illustrates the six main acquisition sequences. Original directory and file names are retained.*
 
 ### 5.2 File Description
 
-The dataset provides several complementary data formats to facilitate inspection, visualization, and further processing.
+The dataset provides several complementary file formats to facilitate data access, visualization, inspection, and further processing.
 
 | File or directory | Description |
 |---|---|
 | `.db3` | Original ROS 2 bag recording stored using SQLite3. |
 | `metadata.yaml` | ROS 2 bag metadata, including recording duration, message counts, and topic information. |
-| `_tb2_odom.csv` | CSV export of wheel odometry measurements. |
+| `_tb2_odom.csv` | CSV export of odometry measurements. |
 | `_tb2_scan.csv` | CSV export of LiDAR scan measurements. |
 | `_tb2_oakd_rgb_preview_image_raw.csv` | CSV export of RGB camera messages. |
 | `.pgm` | Occupancy grid map in Portable Graymap format. |
 | `.png` | Image representation of the generated occupancy map. |
-| `.yaml` | Map configuration file containing the occupancy map parameters. |
+| `.yaml` | Map configuration file containing occupancy map parameters. |
 | `output.mp4` | Video recording associated with the acquisition sequence. |
 
 ### 5.3 ROS 2 Bag Contents
 
-The original sensor recordings are provided as ROS 2 bag files using the SQLite3 storage format (`.db3`).
+The original sensor recordings are provided as ROS 2 bag files using the SQLite3 storage format (`.db3`). Each of the six acquisition sequences includes one main ROS 2 bag recording.
 
 The six main acquisition recordings contain the following sensor topics:
 
@@ -285,26 +285,4 @@ The six main acquisition recordings contain the following sensor topics:
 |---|---|---|
 | `/tb2/scan` | `sensor_msgs/msg/LaserScan` | 2D LiDAR measurements. |
 | `/tb2/odom` | `nav_msgs/msg/Odometry` | Wheel odometry measurements. |
-| `/tb2/oakd/rgb/preview/image_raw` | `sensor_msgs/msg/Image` | RGB camera image messages. |
-
-The ROS 2 bag files preserve the original recorded messages and their timestamps, allowing the sensor data to be replayed and processed within a ROS 2 environment.
-
-### 5.4 CSV Data Exports
-
-For easier access and analysis outside the ROS 2 environment, the principal sensor streams are also provided in CSV format.
-
-Three CSV files are available for each acquisition sequence:
-
-- **Odometry:** `_tb2_odom.csv`
-- **LiDAR:** `_tb2_scan.csv`
-- **RGB camera:** `_tb2_oakd_rgb_preview_image_raw.csv`
-
-These files provide an alternative representation of the recorded sensor measurements for data inspection, analysis, and algorithm development.
-
-### 5.5 Occupancy Maps and Video Recordings
-
-Each acquisition sequence is accompanied by its corresponding occupancy map files in `.pgm`, `.png`, and `.yaml` formats.
-
-The `.pgm` file stores the occupancy grid, the `.png` file provides a convenient visual representation, and the `.yaml` file contains the associated map configuration parameters.
-
-Additionally, an MP4 video recording is provided for each acquisition sequence. These recordings offer visual documentation of the indoor environments traversed during data collection.
+| `/tb2/oakd/rgb/preview/image_raw` | `sensor_msgs/msg/Image` | RGB
