@@ -164,30 +164,62 @@ The original bag files can be used for:
 The accompanying CSV exports provide an alternative way to access timestamped sensor measurements outside the ROS 2 ecosystem.
 ## 5. Dataset Organization
 
-The dataset is organized hierarchically according to the buildings and floors where the acquisition sessions were performed. Each building has a dedicated directory containing separate subdirectories for its recorded floors.
+The dataset is organized hierarchically according to the buildings and floors covered during the acquisition process. Each building is represented by a dedicated directory containing subdirectories for its respective floors.
 
-Each floor directory contains the corresponding occupancy-grid maps, ROS 2 bag recordings, CSV exports, and video recordings.
+Each floor directory contains the corresponding occupancy-grid maps, the original ROS 2 bag recording, exported CSV files, and a video recording of the acquisition session.
 
 ### 5.1 Directory Structure
 
-The dataset follows the directory organization illustrated below.
+The dataset follows the hierarchical directory organization illustrated in Fig. 3 of the accompanying research article.
 
-![Dataset folder organization structure](<images/Dataset folder organization structure.png>)
+![Dataset folder organization structure](images/Dataset%20folder%20organization%20structure.png)
 
-The main components of each floor directory are:
+The main directory structure is illustrated below:
+
+```text
+SLAM_ESTS/
+|
+|-- ADMINISTRATION/
+|   |-- RDC/
+|   |   |-- map.yaml
+|   |   |-- map.pgm
+|   |   |-- map.png
+|   |   |-- Odom_Scan_Cam/
+|   |       |-- odom_scan_camera_0.db3
+|   |       |-- metadata.yaml
+|   |       |-- video.mp4
+|   |       |-- csv_output/
+|   |           |-- odom.csv
+|   |           |-- scan.csv
+|   |           |-- camera.csv
+|   |
+|   |-- ETAGE1/ (same structure)
+|
+|-- BLOC_1/ (same structure)
+|
+|-- DEPARTEMENT/ (same structure)
+```
+
+Each floor directory follows the same internal organization.
+
+### 5.2 Description of Dataset Files
+
+The dataset provides several complementary representations of the acquired data:
 
 | File or Directory | Description |
 |---|---|
-| `map.pgm` | Occupancy-grid map in PGM format. |
-| `map.yaml` | Map metadata, including resolution and origin. |
-| `map.png` | Visual representation of the occupancy-grid map. |
-| `Odom_Scan_Cam/` | Directory containing the recorded sensor data. |
-| `.db3` | Original ROS 2 bag containing recorded sensor messages. |
+| `map.pgm` | Occupancy-grid map exported in PGM format. |
+| `map.yaml` | Configuration and metadata file associated with the occupancy-grid map. |
+| `map.png` | PNG visualization of the generated occupancy-grid map. |
+| `Odom_Scan_Cam/` | Directory containing the recorded data collected during the corresponding acquisition session. |
+| `odom_scan_camera_0.db3` | Original ROS 2 bag recording containing the recorded sensor messages. |
 | `metadata.yaml` | Metadata describing the ROS 2 bag recording. |
 | `video.mp4` | Video recording of the corresponding acquisition session. |
-| `csv_output/` | Directory containing CSV exports of sensor measurements. |
-| `odom.csv` | Wheel-odometry measurements. |
-| `scan.csv` | LiDAR scan measurements. |
-| `camera.csv` | Camera-related measurements. |
+| `csv_output/` | Directory containing CSV exports of the recorded sensor measurements. |
+| `odom.csv` | Exported wheel-odometry measurements. |
+| `scan.csv` | Exported 2D LiDAR measurements. |
+| `camera.csv` | Exported camera measurements. |
 
-This organization provides access to both the original ROS 2 recordings and their exported representations, facilitating data inspection, analysis, and reuse.
+### 5.3 Data Formats and Accessibility
+
+The dataset provides the original ROS 2 bag recordings in `.db3` format, preserving the timestamps, message formats, and publication rates of the recorded sensor streams. These recordings allow users to replay the
