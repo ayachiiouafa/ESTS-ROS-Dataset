@@ -162,3 +162,32 @@ The original bag files can be used for:
 - Analyzing robot motion and sensor measurements over time.
 
 The accompanying CSV exports provide an alternative way to access timestamped sensor measurements outside the ROS 2 ecosystem.
+## 5. Dataset Organization
+
+The dataset is organized hierarchically according to the buildings and floors where the acquisition sessions were performed. Each building has a dedicated directory containing separate subdirectories for its recorded floors.
+
+Each floor directory contains the corresponding occupancy-grid maps, ROS 2 bag recordings, CSV exports, and video recordings.
+
+### 5.1 Directory Structure
+
+The dataset follows the directory organization illustrated below.
+
+![Dataset folder organization structure](<images/Dataset folder organization structure.png>)
+
+The main components of each floor directory are:
+
+| File or Directory | Description |
+|---|---|
+| `map.pgm` | Occupancy-grid map in PGM format. |
+| `map.yaml` | Map metadata, including resolution and origin. |
+| `map.png` | Visual representation of the occupancy-grid map. |
+| `Odom_Scan_Cam/` | Directory containing the recorded sensor data. |
+| `.db3` | Original ROS 2 bag containing recorded sensor messages. |
+| `metadata.yaml` | Metadata describing the ROS 2 bag recording. |
+| `video.mp4` | Video recording of the corresponding acquisition session. |
+| `csv_output/` | Directory containing CSV exports of sensor measurements. |
+| `odom.csv` | Wheel-odometry measurements. |
+| `scan.csv` | LiDAR scan measurements. |
+| `camera.csv` | Camera-related measurements. |
+
+This organization provides access to both the original ROS 2 recordings and their exported representations, facilitating data inspection, analysis, and reuse.
