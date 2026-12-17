@@ -162,64 +162,149 @@ The original bag files can be used for:
 - Analyzing robot motion and sensor measurements over time.
 
 The accompanying CSV exports provide an alternative way to access timestamped sensor measurements outside the ROS 2 ecosystem.
-## 5. Dataset Organization
 
-The dataset is organized hierarchically according to the buildings and floors covered during the acquisition process. Each building is represented by a dedicated directory containing subdirectories for its respective floors.
+## 5. Dataset Organization and File Description
 
-Each floor directory contains the corresponding occupancy-grid maps, the original ROS 2 bag recording, exported CSV files, and a video recording of the acquisition session.
+The dataset is organized according to the three buildings and their corresponding floors at the Higher School of Technology of Salé (ESTS). It contains six complete acquisition sequences (S1–S6), covering the ground and first floors of the Administration building, Block 1, and the Department building.
+
+Each acquisition sequence provides the recorded sensor data and its associated outputs, including ROS 2 bag files, CSV exports, occupancy maps, metadata, and video recordings.
 
 ### 5.1 Directory Structure
 
-The dataset follows the hierarchical directory organization illustrated in Fig. 3 of the accompanying research article.
-
-![Dataset folder organization structure](images/Dataset%20folder%20organization%20structure.png)
-
-The main directory structure is illustrated below:
+The main dataset directory, `SLAM_ESTS/`, is organized into three building folders:
 
 ```text
 SLAM_ESTS/
-|
-|-- ADMINISTRATION/
-|   |-- RDC/
-|   |   |-- map.yaml
-|   |   |-- map.pgm
-|   |   |-- map.png
-|   |   |-- Odom_Scan_Cam/
-|   |       |-- odom_scan_camera_0.db3
-|   |       |-- metadata.yaml
-|   |       |-- video.mp4
-|   |       |-- csv_output/
-|   |           |-- odom.csv
-|   |           |-- scan.csv
-|   |           |-- camera.csv
-|   |
-|   |-- ETAGE1/ (same structure)
-|
-|-- BLOC_1/ (same structure)
-|
-|-- DEPARTEMENT/ (same structure)
+├── ADMINISTRATION/
+│   ├── RDC/
+│   │   ├── RDC_ADMIN.pgm
+│   │   ├── RDC_ADMIN.png
+│   │   ├── RDC_ADMIN.yaml
+│   │   └── odom_scan_camera/
+│   │       ├── odom_scan_camera_0.db3
+│   │       ├── metadata.yaml
+│   │       ├── output.mp4
+│   │       └── csv_output/
+│   │           ├── _tb2_odom.csv
+│   │           ├── _tb2_scan.csv
+│   │           └── _tb2_oakd_rgb_preview_image_raw.csv
+│   │
+│   └── ETAGE1/
+│       ├── etage1.pgm
+│       ├── etage1.png
+│       ├── etage1.yaml
+│       └── ODOM_SCAN_CAM/
+│           ├── odom_scan_cam.db3
+│           ├── metadata.yaml
+│           ├── output.mp4
+│           └── csv_output/
+│               ├── _tb2_odom.csv
+│               ├── _tb2_scan.csv
+│               └── _tb2_oakd_rgb_preview_image_raw.csv
+│
+├── BLOC_1/
+│   ├── RDC/
+│   │   ├── dk3.pgm
+│   │   ├── dk3.png
+│   │   ├── dk3.yaml
+│   │   └── ODM_SCAN_CAM/
+│   │       ├── ODM_SCAN_CAM_0.db3
+│   │       ├── metadata.yaml
+│   │       ├── output.mp4
+│   │       └── csv_output/
+│   │           ├── _tb2_odom.csv
+│   │           ├── _tb2_scan.csv
+│   │           └── _tb2_oakd_rgb_preview_image_raw.csv
+│   │
+│   └── ETAGE1/
+│       ├── etage1_B1.pgm
+│       ├── etage1_B1.png
+│       ├── etage1.yaml
+│       └── ODOM_SCAN_CAM/
+│           ├── ODOM_SCAN_CAM_0.db3
+│           ├── metadata.yaml
+│           ├── output.mp4
+│           └── csv_output/
+│               ├── _tb2_odom.csv
+│               ├── _tb2_scan.csv
+│               └── _tb2_oakd_rgb_preview_image_raw.csv
+│
+└── DEPARTEMENT/
+    ├── RDC/
+    │   ├── RDC_Dep.pgm
+    │   ├── RDC_Dep.png
+    │   ├── RDC.yaml
+    │   └── ODOM_SCAN_CAM/
+    │       ├── ODOM_SCAN_CAM_0.db3
+    │       ├── metadata.yaml
+    │       ├── output.mp4
+    │       └── csv_output/
+    │           ├── _tb2_odom.csv
+    │           ├── _tb2_scan.csv
+    │           └── _tb2_oakd_rgb_preview_image_raw.csv
+    │
+    └── ETAGE1/
+        ├── Dep_E1.pgm
+        ├── Dep_E1.png
+        ├── etage1.yaml
+        └── ODOM_SCAN_CAM/
+            ├── ODOM_SCAN_CAM.db3
+            ├── metadata.yaml
+            ├── output.mp4
+            └── csv_output/
+                ├── _tb2_odom.csv
+                ├── _tb2_scan.csv
+                └── _tb2_oakd_rgb_preview_image_raw.csv
 ```
 
-Each floor directory follows the same internal organization.
+*Note: The directory tree illustrates the six main acquisition sequences. The original directory and file names are retained.*
 
-### 5.2 Description of Dataset Files
+### 5.2 File Description
 
-The dataset provides several complementary representations of the acquired data:
+The dataset provides several complementary data formats to facilitate inspection, visualization, and further processing.
 
-| File or Directory | Description |
+| File or directory | Description |
 |---|---|
-| `map.pgm` | Occupancy-grid map exported in PGM format. |
-| `map.yaml` | Configuration and metadata file associated with the occupancy-grid map. |
-| `map.png` | PNG visualization of the generated occupancy-grid map. |
-| `Odom_Scan_Cam/` | Directory containing the recorded data collected during the corresponding acquisition session. |
-| `odom_scan_camera_0.db3` | Original ROS 2 bag recording containing the recorded sensor messages. |
-| `metadata.yaml` | Metadata describing the ROS 2 bag recording. |
-| `video.mp4` | Video recording of the corresponding acquisition session. |
-| `csv_output/` | Directory containing CSV exports of the recorded sensor measurements. |
-| `odom.csv` | Exported wheel-odometry measurements. |
-| `scan.csv` | Exported 2D LiDAR measurements. |
-| `camera.csv` | Exported camera measurements. |
+| `.db3` | Original ROS 2 bag recording stored using SQLite3. |
+| `metadata.yaml` | ROS 2 bag metadata, including recording duration, message counts, and topic information. |
+| `_tb2_odom.csv` | CSV export of wheel odometry measurements. |
+| `_tb2_scan.csv` | CSV export of LiDAR scan measurements. |
+| `_tb2_oakd_rgb_preview_image_raw.csv` | CSV export of RGB camera messages. |
+| `.pgm` | Occupancy grid map in Portable Graymap format. |
+| `.png` | Image representation of the generated occupancy map. |
+| `.yaml` | Map configuration file containing the occupancy map parameters. |
+| `output.mp4` | Video recording associated with the acquisition sequence. |
 
-### 5.3 Data Formats and Accessibility
+### 5.3 ROS 2 Bag Contents
 
-The dataset provides the original ROS 2 bag recordings in `.db3` format, preserving the timestamps, message formats, and publication rates of the recorded sensor streams. These recordings allow users to replay the
+The original sensor recordings are provided as ROS 2 bag files using the SQLite3 storage format (`.db3`).
+
+The six main acquisition recordings contain the following sensor topics:
+
+| ROS 2 Topic | Message Type | Description |
+|---|---|---|
+| `/tb2/scan` | `sensor_msgs/msg/LaserScan` | 2D LiDAR measurements. |
+| `/tb2/odom` | `nav_msgs/msg/Odometry` | Wheel odometry measurements. |
+| `/tb2/oakd/rgb/preview/image_raw` | `sensor_msgs/msg/Image` | RGB camera image messages. |
+
+The ROS 2 bag files preserve the original recorded messages and their timestamps, allowing the sensor data to be replayed and processed within a ROS 2 environment.
+
+### 5.4 CSV Data Exports
+
+For easier access and analysis outside the ROS 2 environment, the principal sensor streams are also provided in CSV format.
+
+Three CSV files are available for each acquisition sequence:
+
+- **Odometry:** `_tb2_odom.csv`
+- **LiDAR:** `_tb2_scan.csv`
+- **RGB camera:** `_tb2_oakd_rgb_preview_image_raw.csv`
+
+These files provide an alternative representation of the recorded sensor measurements for data inspection, analysis, and algorithm development.
+
+### 5.5 Occupancy Maps and Video Recordings
+
+Each acquisition sequence is accompanied by its corresponding occupancy map files in `.pgm`, `.png`, and `.yaml` formats.
+
+The `.pgm` file stores the occupancy grid, the `.png` file provides a convenient visual representation, and the `.yaml` file contains the associated map configuration parameters.
+
+Additionally, an MP4 video recording is provided for each acquisition sequence. These recordings offer visual documentation of the indoor environments traversed during data collection.
